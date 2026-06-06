@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cambodia Travel Guide</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="home-page">
+
+  <div class="home-bg">
+    <div class="home-overlay"></div>
+    <div class="home-content">
+
+      <div class="badge">✦ Discover the Kingdom of Wonder</div>
+
+      <h1 class="home-title">
+        Cambodia<br/>
+        <span class="title-italic">Travel Guide</span>
+      </h1>
+
+      <p class="home-subtitle">
+        Explore ancient temples, hidden beaches, misty highlands,<br/>
+        and the warmth of Khmer culture.
+      </p>
+
+      <form action="/search" method="POST" class="search-form">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input
+            type="text"
+            name="destination"
+            placeholder="Search a destination..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Explore</button>
+        </div>
+      </form>
+
+      <div class="suggestions">
+        <span class="suggestions-label">Popular:</span>
+        <% const suggestions = ["Siem Reap", "Kampot", "Mondulkiri", "Koh Rong", "Phnom Penh", "Battambang"]; %>
+        <% suggestions.forEach(place => { %>
+          <form action="/search" method="POST" style="display:inline;">
+            <input type="hidden" name="destination" value="<%= place %>" />
+            <button type="submit" class="suggestion-chip"><%= place %></button>
+          </form>
+        <% }) %>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="home-footer">
+    <p>Built with Wikipedia API · Node.js · Express · EJS</p>
+  </footer>
+
+</body>
+</html>
